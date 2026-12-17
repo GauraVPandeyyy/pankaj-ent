@@ -90,5 +90,6 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-// Gives `next dev` access to local D1/R2 bindings through getCloudflareContext().
-initOpenNextCloudflareForDev();
+if (process.env.NODE_ENV === "development") {
+  initOpenNextCloudflareForDev();
+}
