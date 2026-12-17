@@ -1,0 +1,347 @@
+import { test, expect, type Page } from "@playwright/test";
+
+const ORIGIN = new URL(process.env.E2E_BASE_URL ?? "http://localhost:3000").origin;
+
+const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+const collectErrors = (page: Page) => { const errs: string[] = []; page.on("pageerror", (e) => errs.push(e.message)); page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|favicon/.test(m.text())) errs.push(m.text()); }); return errs; };
+const nextWorkingDay = () => { const d = new Date(Date.now() + 330 * 60_000 + 86_400_000); while (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+// Unique 10-digit mobile per run.
+const uniquePhone = () => `7${String(Date.now()).slice(-9)}`;
+
+test.describe("homepage", () => {
+  test("renders all sections without console errors or horizontal overflow (desktop)", async ({ page }) => {
+    const errs = collectErrors(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await expect(page).toHaveTitle(/Pankaj ENT Hospital/);
+    await expect(page.locator("h1:visible")).toHaveCount(1);
+    for (const heading of [/Welcome to Pankaj ENT Hospital, Lucknow/, /Your Trusted Destination for ENT Care/, /Our Specialities/, /Why Choose Us\?/, /Diagnostics & Operation Theatre/, /Experienced ENT Specialist/, /What Our Patients Say/, /Your Health\. Our Priority\./, /From Hearing Tests/, /Insurance & TPA Panel/, /Ayushman Bharat Yojana/, /Answers to Common/, /Visit Pankaj ENT Hospital, Lucknow/]) await expect(page.getByRole("heading", { name: heading }).first()).toBeAttached();
+    await noOverflow(page);
+    expect(errs).toEqual([]);
+  });
+  for (const w of [320, 360, 390, 430, 768, 1024, 1280, 1920]) {
+    test(`no horizontal overflow at ${w}px`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto("/"); await page.waitForLoadState("networkidle");
+      await noOverflow(page);
+    });
+  }
+  test("hero slider: second slide shows the medical team with working buttons (EN/HI)", async ({ page }) => {
+    for (const [path, heading, team, book, url] of [["/", /Dedicated Team/, "Meet Our Team", "Book Appointment", /\/doctors\/$/], ["/hi/", /समर्पित मेडिकल टीम/, "हमारी टीम से मिलें", "अपॉइंटमेंट बुक करें", /\/hi\/doctors\/$/]] as const) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(path);
+      await page.getByRole("button", { name: path === "/" ? "Next slide" : "अगली स्लाइड" }).click();
+      const slide = page.locator('[data-slide="team"]');
+      await expect(slide.getByRole("heading", { level: 2, name: heading }).first()).toBeVisible();
+      await expect(slide.getByRole("link", { name: book }).first()).toBeVisible();
+      await slide.getByRole("link", { name: team }).first().click();
+      await expect(page).toHaveURL(url);
+    }
+  });
+  test("hero: desktop and mobile banners in English and Hindi with working buttons", async ({ page }) => {
+    // One H1: the banner heading "Welcome to Pankaj ENT Hospital, Lucknow" (painted in the artwork, read out as the H1).
+    const heading = page.getByRole("heading", { level: 1 });
+    for (const [w, h, sel] of [[1440, 900, '[data-slide="banner"] > div >> nth=0'], [390, 844, '[data-slide="banner"] > div >> nth=1']] as const) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto("/");
+      await expect(heading).toHaveCount(1);
+      await expect(heading).toHaveText("Welcome to Pankaj ENT Hospital, Lucknow");
+      const art = page.locator(sel);
+      await expect(art).toBeVisible();
+      await expect(art.locator("img")).toHaveAttribute("fetchpriority", "high");
+      await art.getByRole("link", { name: "Book Appointment" }).click();
+      await expect(page).toHaveURL(/\/book-appointment\/\?from=hero$/);
+      await page.goto("/");
+      await art.getByRole("link", { name: "Explore Specialities" }).click();
+      await expect(page).toHaveURL(/\/specialities\/$/);
+    }
+    // Hindi: its own banner artwork, Hindi heading and working links to the Hindi pages.
+    for (const [w, h, sel] of [[1440, 900, '[data-slide="banner"] > div >> nth=0'], [390, 844, '[data-slide="banner"] > div >> nth=1']] as const) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto("/hi/");
+      await expect(heading).toHaveText("पंकज ईएनटी अस्पताल, लखनऊ में आपका स्वागत है");
+      const art = page.locator(sel);
+      await expect(art.locator("img")).toHaveAttribute("src", /banner-hero-(desktop|mobile)-hi/);
+      await art.getByRole("link", { name: "अपॉइंटमेंट बुक करें" }).click();
+      await expect(page).toHaveURL(/\/hi\/book-appointment\/\?from=hero$/);
+    }
+  });
+  test("desktop dropdown menus open and navigate", async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Specialities submenu" }).first().click();
+    await page.getByRole("link", { name: "Cochlear Implant", exact: true }).first().click();
+    await expect(page).toHaveURL(/cochlear-implant-surgery-in-lucknow/);
+  });
+  test("sticky navy header appears after scrolling", async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await expect(page.locator('div.fixed.inset-x-0.top-0').first()).toHaveAttribute("aria-hidden", "false");
+  });
+  test("mobile menu: opens, expands nested items, navigates, closes with Escape", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Menu" }).click();
+    const dlg = page.getByRole("dialog", { name: "Menu" });
+    await expect(dlg).toBeVisible();
+    await dlg.getByRole("button", { name: "Patient Care submenu" }).click();
+    await expect(dlg.getByRole("link", { name: "Insurance & TPA" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dlg).toBeHidden();
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("dialog").getByRole("link", { name: "Contact Us" }).click();
+    await expect(page).toHaveURL(/contact-us/);
+  });
+  test("mobile quick-action bar has call, WhatsApp, directions and book", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const bar = page.getByRole("navigation", { name: "Quick actions" });
+    await expect(bar.getByRole("link", { name: "Call" })).toHaveAttribute("href", "tel:+918604832357");
+    await expect(bar.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", /wa\.me\/918604832357/);
+    await expect(bar.getByRole("link", { name: "Map" })).toHaveAttribute("href", /maps\.app\.goo\.gl/);
+    await expect(bar.getByRole("link", { name: "Book" })).toHaveAttribute("href", "/book-appointment/?from=mobile-bar");
+  });
+  test("language switch goes to Hindi, sets lang and shows Devanagari", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.getByRole("link", { name: "हिन्दी" }).first().click();
+    await expect(page).toHaveURL(/\/hi\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+    await expect(page.getByRole("heading", { name: /पंकज ईएनटी अस्पताल, लखनऊ आएँ/ })).toBeAttached();
+    await page.goto("/hi/about-us/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("हमारे बारे में");
+  });
+});
+
+test.describe("content & SEO", () => {
+  test("legacy URLs redirect permanently; unknown URLs 404", async ({ page, request }) => {
+    for (const [from, to] of [["/case-details/", "/facilities-diagnostics/"], ["/blog/", "/health-education/"], ["/tympanoplasty-in-lucknow/", "/ear-surgery-in-lucknow/"], ["/thyroidectomy-in-lucknow/", "/neck-cancer-surgery-in-lucknow/"]] as [string, string][]) {
+      const r = await request.get(from, { maxRedirects: 0 });
+      expect([301, 308]).toContain(r.status());
+      expect(r.headers().location).toContain(to);
+    }
+    expect((await page.goto("/definitely-not-a-page/"))?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: /Page not found/ })).toBeVisible();
+  });
+  test("all eight confirmed treatment pages exist with H1, breadcrumb, FAQ and CTA", async ({ page }) => {
+    for (const s of ["ear-surgery-in-lucknow", "nose-surgery-in-lucknow", "throat-surgery-in-lucknow", "laser-surgery-in-lucknow", "neck-cancer-surgery-in-lucknow", "sialendoscopy-in-lucknow", "audiometry-in-lucknow", "cochlear-implant-surgery-in-lucknow"]) {
+      const r = await page.goto(`/${s}/`);
+      expect(r?.status(), s).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: /Frequently asked questions/ })).toBeVisible();
+      await expect(page.getByRole("link", { name: "Book Appointment" }).first()).toBeVisible();
+      await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
+    }
+  });
+  test("clinic and diagnostic pages exist (vertigo, voice, hearing aids, speech, allergy, endoscopy)", async ({ page }) => {
+    for (const s of ["vertigo-clinic", "voice-clinic", "hearing-aids", "speech-therapy", "allergy-clinic", "endoscopy"]) expect((await page.goto(`/${s}/`))?.status(), s).toBe(200);
+  });
+  test("structured data contains no fabricated ratings and no 24x7 hours", async ({ page }) => {
+    await page.goto("/");
+    const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+    expect(ld).toContain("Hospital"); expect(ld).not.toMatch(/aggregateRating|ratingValue|reviewCount|openingHours|"opens"/);
+  });
+  test("sitemap, robots, manifest and offline page are served; dev is noindex", async ({ request }) => {
+    const sm = await (await request.get("/sitemap.xml")).text();
+    expect(sm).toContain("/ear-surgery-in-lucknow/"); expect(sm).toContain("hreflang");
+    expect(await (await request.get("/robots.txt")).text()).toMatch(/Disallow: \//);
+    const mf = await (await request.get("/manifest.webmanifest")).json();
+    expect(mf.short_name).toBe("Pankaj ENT"); expect(mf.icons.length).toBeGreaterThanOrEqual(2);
+    expect((await request.get("/sw.js")).status()).toBe(200);
+    expect((await request.get("/offline/")).status()).toBe(200);
+  });
+  test("security headers are present", async ({ request }) => {
+    const h = (await request.get("/")).headers();
+    expect(h["x-content-type-options"]).toBe("nosniff"); expect(h["content-security-policy"]).toContain("frame-ancestors"); expect(h["referrer-policy"]).toBeTruthy(); expect(h["x-frame-options"]).toBe("SAMEORIGIN");
+    expect((await request.get("/admin/login/")).headers()["x-robots-tag"]).toContain("noindex");
+  });
+});
+
+test.describe("interactive features", () => {
+  test("symptom finder suggests a department and shows emergency guidance", async ({ page }) => {
+    await page.goto("/symptom-guide/");
+    await expect(page.getByText(/Call 112/).first()).toBeVisible();
+    await page.getByRole("radio", { name: "Dizziness / vertigo" }).click();
+    await expect(page.getByRole("heading", { name: "Ear, Hearing & Balance" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Vertigo Clinic" }).first()).toBeVisible();
+  });
+  test("anatomy explorer switches organs and regions and has a text alternative", async ({ page }) => {
+    await page.goto("/ent-anatomy/");
+    await page.getByRole("tab", { name: "Nose" }).click();
+    await page.getByRole("button", { name: "Paranasal sinuses" }).last().click();
+    await expect(page.getByRole("heading", { name: "Paranasal sinuses" }).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "All parts at a glance" })).toBeVisible();
+  });
+  test("gallery filter and lightbox (keyboard accessible)", async ({ page }) => {
+    await page.goto("/gallery/");
+    await page.getByRole("tab", { name: "Operation theatre" }).click();
+    const first = page.getByRole("button", { name: /Open image/ }).first();
+    await first.click();
+    const dlg = page.getByRole("dialog");
+    await expect(dlg).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Escape");
+    await expect(dlg).toBeHidden();
+  });
+  test("hearing questionnaire gives no score and keeps audio screening disabled", async ({ page }) => {
+    await page.goto("/hearing-check/");
+    // Scoped to the page content: the header's language switch is also a "group".
+    const questions = page.getByRole("main").getByRole("group");
+    for (let i = 0; i < 8; i++) await questions.nth(i).getByText("Yes").click();
+    await page.getByRole("button", { name: "See guidance" }).click();
+    await expect(page.getByRole("heading", { name: /professional hearing test/ })).toBeVisible();
+    await expect(page.getByText(/score|%|\/\s?\d+/i)).toHaveCount(0);
+  });
+  test("information assistant answers, refuses medical advice and escalates emergencies", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" }); // the launcher floats continuously, so it is never "stable" for a click
+    await page.goto("/");
+    await page.getByRole("button", { name: /ENT AI Assistant/i }).click();
+    const panel = page.getByRole("region", { name: "Information assistant" });
+    await panel.getByRole("button", { name: "Hospital address" }).click();
+    await expect(panel.getByText(/Singar Nagar/)).toBeVisible();
+    const input = panel.getByLabel("Type your question");
+    await input.fill("which tablet should I take for ear pain"); await input.press("Enter");
+    await expect(panel.getByText(/can't diagnose/)).toBeVisible();
+    await input.fill("I cannot breathe"); await input.press("Enter");
+    await expect(panel.getByText(/call 112/i).first()).toBeVisible();
+  });
+  test("OPD token board renders without personal data", async ({ page }) => {
+    await page.goto("/opd-queue/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("OPD Token Queue");
+    await expect(page.getByText(/Token numbers only/).first()).toBeVisible();
+  });
+});
+
+test.describe("appointment booking (end to end)", () => {
+  test("book → status lookup rejects the wrong mobile → patient cancels", async ({ page, request }) => {
+    const phone = uniquePhone();
+    const reg = await request.post("/api/portal/auth/register", { headers: { Origin: ORIGIN }, data: { method: "mobile", fullName: "Test Patient", identifier: phone, password: "Ear-care-2026", confirm: "Ear-care-2026", consent: true, locale: "en" } });
+    expect(reg.status()).toBe(201);
+    const r = await request.post("/api/public/appointments", { headers: { Origin: ORIGIN }, data: { idempotencyKey: `pub-${Date.now()}-eeeeeeeeeeee`, doctorId: "any", date: nextWorkingDay(), window: "afternoon", name: "Test Patient", age: 30, phone, visitType: "new", consent: true, locale: "en" } });
+    expect(r.status()).toBe(201);
+    const ref = (await r.json()).reference as string;
+    await page.goto(`/appointment-status/?ref=${ref}`);
+    await page.locator("#st-ref").fill(ref);
+    await page.getByLabel("Mobile number used for booking").fill(`8${phone.slice(1)}`);
+    await page.getByRole("button", { name: "Check status" }).click();
+    await expect(page.locator('p[role="alert"]')).toContainText(/No appointment matches/);
+    await page.getByLabel("Mobile number used for booking").fill(phone);
+    await page.getByRole("button", { name: "Check status" }).click();
+    await expect(page.getByTestId("booking-confirmation")).toHaveAttribute("data-status", "requested");
+    await expect(page.getByText("Afternoon (preferred)").first()).toBeVisible();
+    // The booking belongs to the patient's account: this browser is not logged in, so changes need that login.
+    await expect(page.getByTestId("login-to-manage")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Cancel appointment" })).toHaveCount(0);
+    const c = await request.post("/api/public/appointments/cancel", { headers: { Origin: ORIGIN }, data: { reference: ref, phone } });
+    expect(c.status()).toBe(200);
+    await page.reload(); await page.locator("#st-ref").fill(ref); await page.getByLabel("Mobile number used for booking").fill(phone); await page.getByRole("button", { name: "Check status" }).click();
+    await expect(page.getByTestId("booking-confirmation")).toHaveAttribute("data-status", "cancelled");
+  });
+  test("contact enquiry form validates and submits", async ({ page }) => {
+    await page.goto("/contact-us/");
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await expect(page.getByText(/Enter your full name/)).toBeVisible();
+    await page.getByLabel(/Full name/).fill("Test Enquirer"); await page.getByLabel(/Mobile number/).fill(uniquePhone());
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await expect(page.getByText(/your enquiry has been received/)).toBeVisible();
+  });
+  test("insurance page: TPA board list, disclaimers and Ayushman page", async ({ page }) => {
+    await page.goto("/insurance-tpa/");
+    await expect(page.getByText(/Listed on the hospital's TPA board/)).toBeVisible();
+    await expect(page.getByText(/Empanelments change from time to time/)).toBeVisible();
+    await page.goto("/ayushman-bharat/");
+    await expect(page.getByText(/Ayushman Card Accepted/).first()).toBeVisible();
+  });
+  test("patient portal is honest when OTP provider is not configured", async ({ page }) => {
+    // The portal signs in with mobile/email and password. The SMS-code option (flag patient_sms_otp) stays hidden
+    // until an SMS provider is approved, so patients are never offered a code that cannot be sent.
+    await page.goto("/portal/");
+    await expect(page).toHaveURL(/\/portal\/login\//);
+    await expect(page.getByRole("button", { name: "Log in" }).first()).toBeVisible();
+    await expect(page.getByText("SMS code", { exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Send code" })).toHaveCount(0);
+  });
+});
+
+test.describe("accessibility basics", () => {
+  for (const p of ["/", "/book-appointment/", "/contact-us/", "/doctors/dr-pankaj-srivastava/", "/ear-surgery-in-lucknow/"]) {
+    test(`${p}: landmarks, skip link, alt text and labelled form controls`, async ({ page }) => {
+      await page.goto(p);
+      await expect(page.locator("main#main")).toHaveCount(1);
+      await expect(page.getByRole("link", { name: "Skip to main content" })).toBeAttached();
+      expect(await page.locator("img:not([alt])").count()).toBe(0);
+      const unlabeled = await page.evaluate(() => [...document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea")].filter((e) => { const el = e as HTMLInputElement; return el.offsetParent !== null && !el.labels?.length && !el.getAttribute("aria-label") && !el.closest("label") && !el.hasAttribute("aria-hidden") && !el.closest("[aria-hidden=true]"); }).length);
+      expect(unlabeled).toBe(0);
+      await page.keyboard.press("Tab");
+      expect(await page.evaluate(() => document.activeElement?.textContent)).toContain("Skip to main content");
+    });
+  }
+});
+
+test.describe("Dec 2026 client confirmations", () => {
+  test("Google reviews section never sticks on loading and keeps working Google buttons (EN/HI)", async ({ page }) => {
+    for (const [path, view, write] of [["/", "View All Google Reviews", "Write a Review"], ["/hi/", "सभी गूगल रिव्यू देखें", "रिव्यू लिखें"], ["/patient-testimonials/", "View All Google Reviews", "Write a Review"]] as const) {
+      await page.goto(path);
+      const viewAll = page.getByRole("link", { name: view }).first();
+      await expect(viewAll).toHaveAttribute("href", /^https:\/\/(maps\.app\.goo\.gl|search\.google\.com)\//);
+      await expect(page.getByRole("link", { name: write }).first()).toHaveAttribute("href", /^https:\/\/(share\.google|search\.google\.com)\//);
+      await expect(page.getByText(/Loading Google reviews|गूगल रिव्यू लोड हो रहे हैं/)).toHaveCount(0);
+    }
+  });
+  test("reviews carousel: dated Google rating snapshot, patient testimonials (not labelled Google), 3 cards, arrows and read more", async ({ page }) => {
+    await page.goto("/patient-testimonials/");
+    await expect(page.getByText(/Google rating · 545 reviews/)).toBeVisible();
+    await expect(page.getByText(/Checked on/)).toHaveCount(0);
+    const carousel = page.locator('[aria-roledescription="carousel"][aria-label="Google reviews"]');
+    await expect(carousel).toBeVisible();
+    await expect(carousel.locator('[aria-roledescription="slide"]')).toHaveCount(4);
+    await expect(carousel.locator('[aria-roledescription="slide"]:not([aria-hidden="true"])')).toHaveCount(3);
+    await expect(carousel.getByText("Patient testimonial")).toHaveCount(0);
+    await expect(carousel.getByText("Posted on Google")).toHaveCount(0);
+    await carousel.getByRole("button", { name: "Read more" }).first().click();
+    await expect(carousel.getByRole("button", { name: "Read less" }).first()).toBeVisible();
+    await page.getByRole("button", { name: "Next reviews" }).click();
+    await noOverflow(page);
+  });
+  test("medical facilities: the five confirmed facilities are listed and linked", async ({ page }) => {
+    await page.goto("/facilities-diagnostics/");
+    for (const id of ["hearing-aid-trial", "hearing-aid-programming", "sleep-lab", "ear-ct-diagnostics", "ear-nose-piercing"]) await expect(page.locator(`#${id}`)).toBeVisible();
+    await page.goto("/");
+    for (const name of ["Hearing Aid Trial", "Hearing Aid Programming", "Sleep Lab for Snoring", "Ear CT & Diagnostic Testing", "Ear & Nose Piercing"]) await expect(page.getByRole("link", { name, exact: true })).toBeVisible();
+  });
+  test("dental care: confirmed treatments, appointment form and FAQs; no pending placeholders (EN/HI)", async ({ page }) => {
+    await page.goto("/dental-care/");
+    await expect(page.getByRole("heading", { name: "Dental Treatments" })).toBeVisible();
+    await expect(page.getByText("Root canal treatment", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Request Dental Appointment" })).toBeVisible();
+    await expect(page.locator("main")).not.toContainText(/being confirmed|once confirmed|is confirming/i);
+    await page.goto("/hi/dental-care/");
+    await expect(page.getByRole("heading", { name: "दाँतों के इलाज", exact: true })).toBeVisible();
+  });
+  test("24x7 emergency and ambulance wording and approved legal pages are indexable-ready", async ({ page, request }) => {
+    await page.goto("/patient-information/");
+    await expect(page.locator("#emergency")).toContainText("24×7");
+    const sm = await (await request.get("/sitemap.xml")).text();
+    for (const p of ["/privacy-policy/", "/terms/"]) expect(sm).toContain(p);
+  });
+});
+
+test.describe("14 Dec 2026 contact and 24x7 update", () => {
+  for (const [path, open, street] of [["/contact-us/", "Open 24×7 – All Days", "56-C, Seth Ghannumal Road, Singar Nagar, Alambagh, Near Puran Nagar Chauraha, Lucknow, Uttar Pradesh 226005"], ["/hi/contact-us/", "24×7 खुला – सभी दिन", "56-सी, सेठ घन्नूमल रोड, सिंगार नगर, आलमबाग"]] as const) {
+    test(`${path}: three click-to-call numbers, full address and 24x7 in header, page and footer`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(path);
+      for (const area of [page.locator("main"), page.locator("footer")]) {
+        for (const tel of ["+918604832357", "+915224010637", "+915224071220"]) await expect(area.locator(`a[href="tel:${tel}"]`).first()).toBeVisible();
+        await expect(area.locator("address").first()).toContainText(street);
+        await expect(area.getByText(open).first()).toBeVisible();
+      }
+      await expect(page.locator("header").getByText(open).first()).toBeVisible();
+      const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
+      expect(ld).toContain("+915224071220"); expect(ld).toContain("Seth Ghannumal Road");
+    });
+  }
+});

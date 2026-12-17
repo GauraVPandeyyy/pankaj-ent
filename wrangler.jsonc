@@ -1,0 +1,60 @@
+{
+  // Local development + default (development) environment.
+  // Staging and production use SEPARATE D1 databases and R2 buckets (see env blocks).
+  // Database IDs below are placeholders: create resources with `wrangler d1 create` only after approval.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pankaj-ent-dev",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": ["/media/video/pankaj-ent-hospital-intro-2026-12-15.mp4"]
+  },
+  "version_metadata": { "binding": "WORKER_VERSION" },
+  "durable_objects": { "bindings": [{ "name": "RENDERER", "class_name": "SiteRenderer" }] },
+  "migrations": [{ "tag": "site-renderer-v1", "new_sqlite_classes": ["SiteRenderer"] }],
+  "observability": { "enabled": true },
+  "vars": { "APP_ENV": "development", "SITE_URL": "http://localhost:3000" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pankaj-ent-dev", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "pankaj-ent-media-dev" },
+    { "binding": "PRIVATE_FILES", "bucket_name": "pankaj-ent-private-dev" }
+  ],
+  "env": {
+    // The preview site shown to the client. APP_ENV stays "staging" so search engines do not index it.
+    // The D1 database keeps its original name, "pankaj-ent-staging".
+    "staging": {
+      "name": "pankaj-ent",
+      "version_metadata": { "binding": "WORKER_VERSION" },
+      "durable_objects": { "bindings": [{ "name": "RENDERER", "class_name": "SiteRenderer" }] },
+      "vars": { "APP_ENV": "staging", "SITE_URL": "https://pankaj-ent.officepraibadvisors.workers.dev" },
+      // Staging is currently a preview deployment: it needs only the D1 database. No R2 buckets are bound,
+      // so admin image upload reports "not configured"; the photographs in public/media are unaffected.
+      "d1_databases": [
+        { "binding": "DB", "database_name": "pankaj-ent-staging", "database_id": "140890f9-641c-4f21-a5ae-5137e50cbe5f", "migrations_dir": "migrations" }
+      ]
+    },
+    "production": {
+      "name": "pankaj-ent-production",
+      "version_metadata": { "binding": "WORKER_VERSION" },
+      "durable_objects": { "bindings": [{ "name": "RENDERER", "class_name": "SiteRenderer" }] },
+      // SITE_URL must be the address visitors actually use (canonical links, sitemap, emails).
+      // Before the first deploy to a workers.dev address, set it to that address.
+      // At cut-over, after the hospital approves, attach the domain by adding:
+      //   "routes": [{ "pattern": "pankajent.com", "custom_domain": true }],
+      "vars": { "APP_ENV": "production", "SITE_URL": "https://pankajent.com" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "pankaj-ent-production", "database_id": "REPLACE_WITH_PRODUCTION_D1_ID", "migrations_dir": "migrations" }
+      ],
+      "r2_buckets": [
+        { "binding": "MEDIA", "bucket_name": "pankaj-ent-media-production" },
+        { "binding": "PRIVATE_FILES", "bucket_name": "pankaj-ent-private-production" }
+      ]
+    }
+  }
+}

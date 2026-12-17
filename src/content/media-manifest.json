@@ -1,0 +1,515 @@
+{
+  "hospital-exterior-wide": {
+    "src": "/media/hospital-exterior-wide.webp",
+    "width": 1920,
+    "height": 780,
+    "kind": "photo",
+    "source": "assets/hospital/hospital-building-exterior-wide.webp"
+  },
+  "hospital-exterior-dusk": {
+    "src": "/media/hospital-exterior-dusk.webp",
+    "width": 1379,
+    "height": 1141,
+    "kind": "photo",
+    "source": "assets/hospital/hospital-building-dusk.webp"
+  },
+  "hospital-side-view": {
+    "src": "/media/hospital-side-view.webp",
+    "width": 1920,
+    "height": 992,
+    "kind": "photo",
+    "source": "assets/hospital/hospital-building-side-view.webp"
+  },
+  "hospital-entrance": {
+    "src": "/media/hospital-entrance.webp",
+    "width": 1366,
+    "height": 911,
+    "kind": "photo",
+    "source": "assets/hospital/hospital-main-entrance.webp"
+  },
+  "hospital-front-panorama": {
+    "src": "/media/hospital-front-panorama.webp",
+    "width": 1600,
+    "height": 584,
+    "kind": "photo",
+    "source": "assets/originals/hospital/3385-image-1.png"
+  },
+  "hospital-entrance-close": {
+    "src": "/media/hospital-entrance-close.webp",
+    "width": 1000,
+    "height": 700,
+    "kind": "photo",
+    "source": "assets/originals/hospital/3345-1000-x-700-px-ent.png"
+  },
+  "surgical-team": {
+    "src": "/media/surgical-team.webp",
+    "width": 1920,
+    "height": 762,
+    "kind": "photo",
+    "source": "assets/hospital/hospital-surgical-team.webp"
+  },
+  "surgical-team-crop": {
+    "src": "/media/surgical-team-crop.webp",
+    "width": 744,
+    "height": 612,
+    "kind": "photo",
+    "source": "assets/hospital/hospital-surgical-team-crop.webp"
+  },
+  "waiting-area": {
+    "src": "/media/waiting-area.webp",
+    "width": 1600,
+    "height": 1067,
+    "kind": "photo",
+    "source": "assets/facilities/hospital-waiting-area.jpg"
+  },
+  "procedure-room": {
+    "src": "/media/procedure-room.webp",
+    "width": 500,
+    "height": 358,
+    "kind": "photo",
+    "source": "assets/facilities/ent-procedure-room.webp"
+  },
+  "ot-wide": {
+    "src": "/media/ot-wide.webp",
+    "width": 1920,
+    "height": 992,
+    "kind": "photo",
+    "source": "assets/facilities/operation-theatre-wide.webp"
+  },
+  "ot-equipment": {
+    "src": "/media/ot-equipment.webp",
+    "width": 375,
+    "height": 550,
+    "kind": "photo",
+    "source": "assets/facilities/operation-theatre-equipment.webp"
+  },
+  "ot-portrait": {
+    "src": "/media/ot-portrait.webp",
+    "width": 375,
+    "height": 550,
+    "kind": "photo",
+    "source": "assets/facilities/operation-theatre-portrait.webp"
+  },
+  "ot-complete": {
+    "src": "/media/ot-complete.webp",
+    "width": 566,
+    "height": 583,
+    "kind": "photo",
+    "source": "assets/originals/hospital/658-complete-ent-care.webp"
+  },
+  "ot-microscope-surgery": {
+    "src": "/media/ot-microscope-surgery.webp",
+    "width": 1920,
+    "height": 1080,
+    "kind": "photo",
+    "source": "assets/originals/thumbnails/3215-Pankaj-ENT-Video-Thumbnail.webp"
+  },
+  "ot-head-neck-surgery": {
+    "src": "/media/ot-head-neck-surgery.webp",
+    "width": 2560,
+    "height": 1707,
+    "kind": "photo",
+    "source": "assets/originals/hospital/3568-neck-treatment.webp"
+  },
+  "audiometry-booth": {
+    "src": "/media/audiometry-booth.webp",
+    "width": 1000,
+    "height": 667,
+    "kind": "photo",
+    "source": "assets/diagnostic-equipment/audiometry-sound-booth.webp"
+  },
+  "endoscopy-system": {
+    "src": "/media/endoscopy-system.webp",
+    "width": 268,
+    "height": 300,
+    "kind": "photo",
+    "source": "assets/diagnostic-equipment/endoscopy-display-system.webp"
+  },
+  "laser-unit": {
+    "src": "/media/laser-unit.webp",
+    "width": 396,
+    "height": 443,
+    "kind": "photo",
+    "source": "assets/diagnostic-equipment/surgical-laser-unit.webp"
+  },
+  "vertigo-clinic-room": {
+    "src": "/media/vertigo-clinic-room.webp",
+    "width": 268,
+    "height": 300,
+    "kind": "photo",
+    "source": "assets/originals/treatments/3998-verigo.webp"
+  },
+  "sialendoscopy-procedure": {
+    "src": "/media/sialendoscopy-procedure.webp",
+    "width": 1920,
+    "height": 600,
+    "kind": "photo",
+    "source": "assets/originals/treatments/3642-Sialendoscopy-in-Lucknow.webp"
+  },
+  "dr-pankaj-srivastava": {
+    "src": "/media/dr-pankaj-srivastava.webp",
+    "width": 442,
+    "height": 580,
+    "kind": "photo",
+    "source": "assets/doctors/dr-pankaj-srivastava-portrait.webp"
+  },
+  "dr-pankaj-srivastava-desk": {
+    "src": "/media/dr-pankaj-srivastava-desk.webp",
+    "width": 500,
+    "height": 450,
+    "kind": "photo",
+    "source": "assets/doctors/dr-pankaj-srivastava.webp"
+  },
+  "dr-pankaj-srivastava-scrubs": {
+    "src": "/media/dr-pankaj-srivastava-scrubs.webp",
+    "width": 815,
+    "height": 580,
+    "kind": "photo",
+    "source": "assets/originals/treatments/3854-Common-Causes-of-Eardrum-Perforation.webp"
+  },
+  "dr-ayush-agrawal": {
+    "src": "/media/dr-ayush-agrawal.webp",
+    "width": 442,
+    "height": 580,
+    "kind": "photo",
+    "source": "assets/originals/doctors/479-dr-ayush.webp"
+  },
+  "illus-cochlear-adult": {
+    "src": "/media/illus-cochlear-adult.webp",
+    "width": 830,
+    "height": 590,
+    "kind": "illustrative",
+    "source": "assets/originals/treatments/2585-What-Is-a-Cochlear-Implant.webp"
+  },
+  "illus-ent-exam-child": {
+    "src": "/media/illus-ent-exam-child.webp",
+    "width": 830,
+    "height": 580,
+    "kind": "illustrative",
+    "source": "assets/originals/treatments/2554-What-Is-Audiometry.webp"
+  },
+  "photo-ent-examination": {
+    "src": "/media/photo-ent-examination.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4340.JPG",
+    "alt": "Dr. Pankaj Srivastava examining a patient's ear with an otoscope in the ENT consultation room"
+  },
+  "photo-consultation": {
+    "src": "/media/photo-consultation.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4364.JPG",
+    "alt": "Dr. Pankaj Srivastava explaining findings to a patient at his consultation desk"
+  },
+  "photo-director": {
+    "src": "/media/photo-director.webp",
+    "width": 2413,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4357.JPG",
+    "alt": "Dr. Pankaj Srivastava, Director, in his ENT consultation room"
+  },
+  "photo-team": {
+    "src": "/media/photo-team.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4368.JPG",
+    "alt": "Dr. Pankaj Srivastava with members of the Pankaj ENT Hospital team"
+  },
+  "photo-head-light-exam": {
+    "src": "/media/photo-head-light-exam.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4361.JPG",
+    "alt": "ENT examination using an LED headlight"
+  },
+  "photo-reception": {
+    "src": "/media/photo-reception.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4311.JPG",
+    "alt": "Reception desk of Pankaj ENT Hospital"
+  },
+  "photo-entrance": {
+    "src": "/media/photo-entrance.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4310.JPG",
+    "alt": "Glass entrance doors leading into the hospital lobby"
+  },
+  "photo-lobby": {
+    "src": "/media/photo-lobby.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4307.JPG",
+    "alt": "Ground-floor lobby with the registration counter and seating"
+  },
+  "photo-waiting-hall": {
+    "src": "/media/photo-waiting-hall.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4315.JPG",
+    "alt": "OPD waiting hall with patient seating"
+  },
+  "photo-lounge": {
+    "src": "/media/photo-lounge.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4392.JPG",
+    "alt": "Lounge with the hospital's certificates and awards"
+  },
+  "photo-ward": {
+    "src": "/media/photo-ward.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4389.JPG",
+    "alt": "In-patient room with an electric bed and bedside monitoring"
+  },
+  "photo-audiometry": {
+    "src": "/media/photo-audiometry.webp",
+    "width": 4032,
+    "height": 2688,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/iphone/IMG_6358.HEIC",
+    "alt": "Audiologist conducting a hearing test in the sound-treated audiometry booth"
+  },
+  "photo-audiometer": {
+    "src": "/media/photo-audiometer.webp",
+    "width": 3024,
+    "height": 2268,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/iphone/IMG_6365.HEIC",
+    "alt": "Audiometer console used for hearing tests"
+  },
+  "photo-hearing-aid-counselling": {
+    "src": "/media/photo-hearing-aid-counselling.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4328.JPG",
+    "alt": "Hearing-aid counselling at the audiology desk"
+  },
+  "photo-hearing-aid-fitting": {
+    "src": "/media/photo-hearing-aid-fitting.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4324.JPG",
+    "alt": "Behind-the-ear hearing aid fitted on a patient"
+  },
+  "photo-endoscopy-unit": {
+    "src": "/media/photo-endoscopy-unit.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4372.JPG",
+    "alt": "ENT endoscopy unit with the HD camera tower and examination chair"
+  },
+  "photo-operation-theatre": {
+    "src": "/media/photo-operation-theatre.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4379.JPG",
+    "alt": "Operation theatre with operating table and ceiling lights"
+  },
+  "photo-exterior": {
+    "src": "/media/photo-exterior.webp",
+    "width": 4032,
+    "height": 2688,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/iphone/IMG_6312.HEIC",
+    "alt": "Pankaj ENT Hospital building, Singar Nagar, Alambagh"
+  },
+  "banner-hero-desktop-hi": {
+    "src": "/media/banner-hero-desktop-hi.webp",
+    "width": 1920,
+    "height": 800,
+    "kind": "banner",
+    "source": "scripts/hero-banners/render.mjs from Downloads/1 DEC POST.jpg.jpeg"
+  },
+  "banner-hero-mobile-en": {
+    "src": "/media/banner-hero-mobile-en.webp",
+    "width": 1086,
+    "height": 1448,
+    "kind": "banner",
+    "source": "scripts/hero-banners/render.mjs from Downloads/1 DEC POST.jpg.jpeg"
+  },
+  "banner-hero-mobile-hi": {
+    "src": "/media/banner-hero-mobile-hi.webp",
+    "width": 1086,
+    "height": 1448,
+    "kind": "banner",
+    "source": "scripts/hero-banners/render.mjs from Downloads/1 DEC POST.jpg.jpeg"
+  },
+  "banner-hero-desktop-en": {
+    "src": "/media/banner-hero-desktop-en.webp",
+    "width": 1920,
+    "height": 800,
+    "kind": "banner",
+    "source": "scripts/hero-banners/render.mjs from Downloads/1 DEC POST.jpg.jpeg (designer pill and headline kept; buttons and director line re-set)"
+  },
+  "banner-hero-team": {
+    "src": "/media/banner-hero-team.webp",
+    "width": 1920,
+    "height": 800,
+    "kind": "banner",
+    "source": "Downloads/1 dec 2 post.jpg.jpeg (team banner, supplied 1 Dec 2026)"
+  },
+  "banner-hero-team-mobile": {
+    "src": "/media/banner-hero-team-mobile.webp",
+    "width": 1248,
+    "height": 800,
+    "kind": "banner",
+    "source": "Crop x672–1920 of Downloads/1 dec 2 post.jpg.jpeg (team only, unscaled)"
+  },
+  "photo-director-desk": {
+    "src": "/media/photo-director-desk.webp",
+    "width": 4528,
+    "height": 3016,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4348.JPG",
+    "alt": "Dr. Pankaj Srivastava signing papers at his desk in the consultation room"
+  },
+  "photo-voice-clinic": {
+    "src": "/media/photo-voice-clinic.webp",
+    "width": 3016,
+    "height": 2536,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4371.JPG",
+    "alt": "Stroboscopy and endoscopy unit used in the voice clinic"
+  },
+  "photo-allergy-exam": {
+    "src": "/media/photo-allergy-exam.webp",
+    "width": 3260,
+    "height": 2775,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4362.JPG",
+    "alt": "Nose and sinus examination with an LED headlight"
+  },
+  "photo-tpa-desk": {
+    "src": "/media/photo-tpa-desk.webp",
+    "width": 2762,
+    "height": 2503,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4302.JPG",
+    "alt": "Scope of services and TPA empanelled list boards at the hospital"
+  },
+  "photo-vertigo-clinic": {
+    "src": "/media/photo-vertigo-clinic.webp",
+    "width": 720,
+    "height": 540,
+    "kind": "photo",
+    "source": "media-pack/vertigo-clinic-walkthrough.mp4 (frame at 8.5s, no caption)",
+    "alt": "Vertigo clinic room with the examination couch and the eye-movement (VNG) monitor"
+  },
+  "photo-endoscopy-tower": {
+    "src": "/media/photo-endoscopy-tower.webp",
+    "width": 3016,
+    "height": 2717,
+    "kind": "photo",
+    "source": "photo-shoot-2026-11/DSC_4370.JPG",
+    "alt": "ENT endoscopy tower with camera, light source and monitor"
+  },
+  "lic-septoplasty-surgery": {
+    "src": "/media/lic-septoplasty-surgery.webp",
+    "width": 1920,
+    "height": 1371,
+    "kind": "licensed",
+    "source": "https://commons.wikimedia.org/wiki/File:US_Navy_110308-N-7491B-039_Surgical_technician_Arnie_Bermudez,_left,_assists_Cmdr._Alexander_E._Stewart,_a_rhinologist,_during_a_septoplasty_and_tu.jpg",
+    "license": "Public domain",
+    "author": "U.S. Navy photo by Mass Communication Specialist Seaman Joseph A. Boomhower",
+    "alt": "ENT surgeons performing a septoplasty in an operating room"
+  },
+  "lic-allergy-skin-prick-test": {
+    "src": "/media/lic-allergy-skin-prick-test.webp",
+    "width": 1920,
+    "height": 1615,
+    "kind": "licensed",
+    "source": "https://commons.wikimedia.org/wiki/File:Skin_prick_testing_for_allergies.jpg",
+    "license": "Public domain",
+    "author": "National Institutes of Health (NIH)",
+    "alt": "Skin prick allergy test on the forearm"
+  },
+  "lic-tonsillectomy-surgery": {
+    "src": "/media/lic-tonsillectomy-surgery.webp",
+    "width": 1920,
+    "height": 1280,
+    "kind": "licensed",
+    "source": "https://commons.wikimedia.org/wiki/File:379th_EMDS_performs_tonsillectomy_(8829485).jpg",
+    "license": "Public domain",
+    "author": "U.S. Air Force AFCENT by Airman 1st Class Robert Nichols",
+    "alt": "Surgical team performing a tonsillectomy"
+  },
+  "lic-speech-language-assessment": {
+    "src": "/media/lic-speech-language-assessment.webp",
+    "width": 1920,
+    "height": 1280,
+    "kind": "licensed",
+    "source": "https://commons.wikimedia.org/wiki/File:Education_and_Developmental_Intervention_Services_(8174549).jpg",
+    "license": "Public domain",
+    "author": "U.S. Air Force 31FWPA by Airman 1st Class Hannah Stubblefield",
+    "alt": "Speech-language pathologist using a picture book in a language assessment"
+  },
+  "lic-cpap-machine": {
+    "src": "/media/lic-cpap-machine.webp",
+    "width": 1920,
+    "height": 887,
+    "kind": "licensed",
+    "source": "https://commons.wikimedia.org/wiki/File:CPAP_machine.jpg",
+    "license": "CC0",
+    "author": "Mnalis",
+    "alt": "CPAP machine with mask and breathing tube used to treat sleep apnoea"
+  },
+  "web-throat-examination": {
+    "src": "/media/web-throat-examination.webp",
+    "width": 830,
+    "height": 590,
+    "kind": "website",
+    "source": "assets/originals/treatments/2263-What-Does-Throat-Surgery-Treat.webp",
+    "alt": "ENT doctor examining a patient's throat"
+  },
+  "web-neck-examination": {
+    "src": "/media/web-neck-examination.webp",
+    "width": 830,
+    "height": 620,
+    "kind": "website",
+    "source": "assets/originals/treatments/2439-Who-Needs-Neck-Cancer-Surgery.webp",
+    "alt": "Doctor examining a patient's neck"
+  },
+  "web-rhinoplasty-consultation": {
+    "src": "/media/web-rhinoplasty-consultation.webp",
+    "width": 830,
+    "height": 590,
+    "kind": "website",
+    "source": "assets/originals/treatments/2198-What-Does-Nose-Surgery-Treat.webp",
+    "alt": "Nose being marked during a rhinoplasty consultation"
+  },
+  "web-sinus-pain": {
+    "src": "/media/web-sinus-pain.webp",
+    "width": 1920,
+    "height": 762,
+    "kind": "website",
+    "source": "assets/originals/educational/3743-Is-Sinus-Curable-Without-Surgery_-ENT-Treatments-That-Work-1.webp",
+    "alt": "Man pressing the bridge of his nose because of sinus pain"
+  },
+  "web-laser-unit-ot": {
+    "src": "/media/web-laser-unit-ot.webp",
+    "width": 850,
+    "height": 600,
+    "kind": "website",
+    "source": "assets/originals/treatments/3431-What-Does-Laser-Surgery-Treat_.webp",
+    "alt": "Surgical laser unit in the operation theatre of Pankaj ENT Hospital"
+  }
+}
